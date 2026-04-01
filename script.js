@@ -1,176 +1,167 @@
-// Modal state
-let modalStyle = '';
+/* ============================================
+   Lizzyco Fashion — script.js
+   ============================================ */
+
+// ─── State ────────────────────────────────────────────────────────────────────
+let modalStyle  = '';
 let modalFabric = '';
 let currentStep = 1;
 
-// Open booking modal
-function openBookingModal() {
-    document.getElementById('bookingModal').style.display = 'block';
-    document.body.style.overflow = 'hidden'; // Prevent scrolling
-    showStep(1);
-}
+// ─── Navbar scroll effect ─────────────────────────────────────────────────────
+const navbar = document.getElementById('navbar');
 
-// Close booking modal
-function closeBookingModal() {
-    document.getElementById('bookingModal').style.display = 'none';
-    document.body.style.overflow = 'auto'; // Re-enable scrolling
-    resetModal();
-}
-
-// Close modal when clicking outside
-window.onclick = function(event) {
-    const modal = document.getElementById('bookingModal');
-    if (event.target === modal) {
-        closeBookingModal();
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
     }
-}
+}, { passive: true });
 
-// Show specific step in modal
-function showStep(stepNumber) {
-    // Hide all steps
-    document.querySelectorAll('.modal-step').forEach(step => {
-        step.classList.remove('active');
-    });
-    
-    // Show requested step
-    document.getElementById('step' + stepNumber).classList.add('active');
-    currentStep = stepNumber;
-}
+// ─── Hamburger menu ────────────────────────────────────────────────────────────
+const hamburger = document.getElementById('hamburger');
+const navLinks  = document.getElementById('navLinks');
 
-// Select style in modal
-function selectModalStyle(styleName) {
-    modalStyle = styleName;
-    const styleText = document.getElementById('modalStyleSelected');
-    styleText.textContent = `✓ Selected: ${styleName}`;
-    styleText.classList.add('show');
-    
-    // Move to next step after short delay
-    setTimeout(() => {
-        showStep(2);
-    }, 500);
-}
-
-// Select fabric in modal
-function selectModalFabric(fabricName) {
-    modalFabric = fabricName;
-    const fabricText = document.getElementById('modalFabricSelected');
-    fabricText.textContent = `✓ Selected: ${fabricName}`;
-    fabricText.classList.add('show');
-    
-    // Move to next step after short delay
-    setTimeout(() => {
-        showStep(3);
-    }, 500);
-}
-
-// Handle form submission
-document.getElementById('modalBookingForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    // Get form values
-    const name = this.querySelector('input[type="text"]').value;
-    const email = this.querySelector('input[type="email"]').value;
-    const phone = this.querySelector('input[type="tel"]').value;
-    const date = this.querySelector('input[type="date"]').value;
-    const time = this.querySelector('input[type="time"]').value;
-    const notes = this.querySelector('textarea').value || 'None';
-    
-    // Create confirmation message
-    const confirmationMessage = `
-        🎉 Booking Confirmed!
-        
-        Name: ${name}
-        Email: ${email}
-        Phone: ${phone}
-        Style: ${modalStyle}
-        Fabric: ${modalFabric}
-        Appointment: ${date} at ${time}
-        
-        We'll send you a confirmation email shortly!
-    `;
-    
-    // Show success message
-    alert(confirmationMessage);
-    
-    // Log booking data (in real app, send to server)
-    console.log('Booking Details:', {
-        name, email, phone, modalStyle, modalFabric, date, time, notes
-    });
-    
-    // Close modal and reset
-    closeBookingModal();
+hamburger.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
 });
 
-// Reset modal to initial state
-function resetModal() {
-    modalStyle = '';
-    modalFabric = '';
-    currentStep = 1;
-    
-    // Reset selected text displays
-    document.getElementById('modalStyleSelected').classList.remove('show');
-    document.getElementById('modalFabricSelected').classList.remove('show');
-    
-    // Reset form
-    document.getElementById('modalBookingForm').reset();
-    
-    // Reset radio buttons
-    document.querySelectorAll('input[type="radio"]').forEach(radio => {
-        radio.checked = false;
+// Close menu on nav link click
+navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
     });
-}
+});
 
-// Smooth scroll for navigation links
+// ─── Smooth scroll ─────────────────────────────────────────────────────────────
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
+            const offset = 80;
+            const top    = target.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top, behavior: 'smooth' });
         }
     });
 });
 
-// Add scroll animation effects
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
-};
+// ─── Modal ─────────────────────────────────────────────────────────────────────
+function openBookingModal() {
+    const modal = document.getElementById('bookingModal');
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    showStep(1);
+}
 
-const observer = new IntersectionObserver(function(entries) {
+function closeBookingModal() {
+    const modal = document.getElementById('bookingModal');
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    resetModal();
+}
+
+// Close on backdrop click
+document.getElementById('bookingModal').addEventListener('click', function (e) {
+    if (e.target === this) closeBookingModal();
+});
+
+// Close on Escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeBookingModal();
+});
+
+function showStep(stepNum) {
+    document.querySelectorAll('.modal-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + stepNum).classList.add('active');
+    currentStep = stepNum;
+    updateProgress(stepNum);
+}
+
+function updateProgress(stepNum) {
+    const widths = { 1: '33%', 2: '66%', 3: '100%' };
+    document.getElementById('progressBar').style.width = widths[stepNum] || '33%';
+}
+
+function selectModalStyle(styleName) {
+    modalStyle = styleName;
+    const el = document.getElementById('modalStyleSelected');
+    el.textContent = `Selected: ${styleName}`;
+    el.classList.add('show');
+    setTimeout(() => showStep(2), 450);
+}
+
+function selectModalFabric(fabricName) {
+    modalFabric = fabricName;
+    const el = document.getElementById('modalFabricSelected');
+    el.textContent = `Selected: ${fabricName}`;
+    el.classList.add('show');
+    setTimeout(() => showStep(3), 450);
+}
+
+function resetModal() {
+    modalStyle  = '';
+    modalFabric = '';
+    currentStep = 1;
+
+    document.getElementById('modalStyleSelected').classList.remove('show');
+    document.getElementById('modalFabricSelected').classList.remove('show');
+    document.getElementById('modalBookingForm').reset();
+    document.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; });
+    updateProgress(1);
+}
+
+// Form submission
+document.getElementById('modalBookingForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name  = this.querySelector('input[type="text"]').value;
+    const email = this.querySelector('input[type="email"]').value;
+    const phone = this.querySelector('input[type="tel"]').value;
+    const date  = this.querySelector('input[type="date"]').value;
+    const time  = this.querySelector('input[type="time"]').value;
+    const notes = this.querySelector('textarea').value || 'None';
+
+    console.log('[Lizzyco] Booking submitted:', { name, email, phone, style: modalStyle, fabric: modalFabric, date, time, notes });
+
+    // Show inline success instead of alert
+    const form = document.getElementById('modalBookingForm');
+    form.innerHTML = `
+        <div style="text-align:center;padding:40px 0">
+            <p style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;color:#c9a355;margin-bottom:12px">✓</p>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:#f0ebe3;margin-bottom:8px">Booking Confirmed!</h3>
+            <p style="color:#8a7e6e;font-size:0.9rem;line-height:1.7">Thank you, <strong style="color:#e0c07a">${name}</strong>.<br>We will reach out at <strong style="color:#e0c07a">${email}</strong> to confirm your appointment on <strong style="color:#e0c07a">${date}</strong>.</p>
+        </div>
+    `;
+
+    setTimeout(() => closeBookingModal(), 3200);
+});
+
+// ─── Scroll-reveal ─────────────────────────────────────────────────────────────
+const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
         }
     });
-}, observerOptions);
-
-// Observe all service cards, gallery items, and testimonials
-document.addEventListener('DOMContentLoaded', function() {
-    const animatedElements = document.querySelectorAll(
-        '.service-card, .gallery-item, .testimonial-card'
-    );
-    
-    animatedElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
-    });
+}, {
+    threshold: 0.08,
+    rootMargin: '0px 0px -60px 0px',
 });
 
-// Navbar background change on scroll
-window.addEventListener('scroll', function() {
-    const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 50) {
-        navbar.style.background = 'rgba(255, 255, 255, 0.98)';
-        navbar.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.15)';
-    } else {
-        navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-        navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
-    }
+document.addEventListener('DOMContentLoaded', () => {
+    const targets = document.querySelectorAll(
+        '.service-card, .gallery-item, .testimonial-card, .process-step, .hero-stats .stat'
+    );
+
+    targets.forEach((el, i) => {
+        el.classList.add('reveal');
+        el.style.transitionDelay = `${(i % 3) * 0.1}s`;
+        revealObserver.observe(el);
+    });
 });

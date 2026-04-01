@@ -3,149 +3,178 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elite Tailor Studio - Custom Clothing Excellence</title>
+    <title>Lizzyco Fashion — Wear Your Story</title>
+    <meta name="description" content="Lizzyco Fashion — bespoke African-inspired couture crafted with intention. Custom design, traditional wear, and premium formal attire.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <div class="logo">✂️ Elite Tailor</div>
-            <div class="nav-links">
+            <a href="#home" class="logo">Lizzyco</a>
+            <div class="nav-links" id="navLinks">
                 <a href="#home">Home</a>
                 <a href="#services">Services</a>
                 <a href="#gallery">Gallery</a>
                 <a href="#testimonials">Testimonials</a>
                 <a href="#booking" class="nav-cta">Book Now</a>
             </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
+        <div class="hero-bg-text" aria-hidden="true">LIZZYCO</div>
         <div class="hero-content">
             <div class="hero-text">
+                <p class="hero-eyebrow">Bespoke African Couture</p>
                 <h1 class="hero-title">
-                    <span class="gradient-text">Tailored Perfection</span>
-                    <br>For Every Occasion
+                    <span class="hero-title-line">Wear</span>
+                    <em class="hero-title-italic">Your Story</em>
                 </h1>
-                <p class="hero-subtitle">Experience the art of bespoke clothing. Each garment is crafted with precision, passion, and an unwavering commitment to excellence.</p>
+                <p class="hero-subtitle">Every stitch tells a tale. At Lizzyco Fashion, we craft garments that honour your heritage, celebrate your presence, and carry your vision into the world.</p>
                 <div class="hero-buttons">
                     <a href="#booking" class="btn btn-primary">Start Your Journey</a>
-                    <a href="#gallery" class="btn btn-secondary">View Our Work</a>
+                    <a href="#gallery" class="btn btn-outline">View Our Work</a>
                 </div>
                 <div class="hero-stats">
                     <div class="stat">
-                        <h3>5000+</h3>
-                        <p>Happy Clients</p>
+                        <span class="stat-num">5000+</span>
+                        <span class="stat-label">Happy Clients</span>
                     </div>
+                    <div class="stat-divider"></div>
                     <div class="stat">
-                        <h3>15+</h3>
-                        <p>Years Experience</p>
+                        <span class="stat-num">15+</span>
+                        <span class="stat-label">Years of Craft</span>
                     </div>
+                    <div class="stat-divider"></div>
                     <div class="stat">
-                        <h3>100%</h3>
-                        <p>Satisfaction</p>
+                        <span class="stat-num">100%</span>
+                        <span class="stat-label">Satisfaction</span>
                     </div>
                 </div>
             </div>
-            <div class="hero-image">
-                <div class="floating-card card-1">
-                    <img src="https://via.placeholder.com/300x400/667eea/ffffff?text=Premium+Suits" alt="Suit">
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-card card-main">
+                    <img src="/placeholder.svg?height=480&width=340" alt="Premium fashion by Lizzyco">
+                    <div class="hero-card-tag">New Collection</div>
                 </div>
-                <div class="floating-card card-2">
-                    <img src="https://via.placeholder.com/250x350/e94b3c/ffffff?text=Traditional+Wear" alt="Traditional">
+                <div class="hero-card card-secondary">
+                    <img src="/placeholder.svg?height=320&width=240" alt="Traditional African wear">
                 </div>
-                <div class="floating-card card-3">
-                    <img src="https://via.placeholder.com/280x380/00b894/ffffff?text=Custom+Shirts" alt="Shirts">
+                <div class="hero-badge">
+                    <span class="badge-num">★ 5.0</span>
+                    <span class="badge-text">Rated Excellent</span>
                 </div>
             </div>
         </div>
-        <div class="scroll-indicator">
-            <span>Scroll to explore</span>
-            <div class="scroll-arrow">↓</div>
-        </div>
+        <a href="#services" class="scroll-hint" aria-label="Scroll down">
+            <span>Scroll</span>
+            <span class="scroll-line"></span>
+        </a>
     </section>
 
     <!-- Services Section -->
     <section id="services" class="services">
-        <div class="section-header">
-            <h2>Our Services</h2>
-            <p>From concept to creation, we bring your vision to life</p>
-        </div>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">👔</div>
-                <h3>Formal Wear</h3>
-                <p>Impeccably tailored suits, tuxedos, and formal attire for your most important moments.</p>
-                <ul>
-                    <li>Business Suits</li>
-                    <li>Wedding Attire</li>
-                    <li>Tuxedos</li>
-                </ul>
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">What We Offer</p>
+                <h2 class="section-title">Our Services</h2>
+                <p class="section-sub">From concept to creation — we bring your vision to life with care, precision, and bold creativity.</p>
             </div>
-            <div class="service-card featured">
-                <div class="badge">Most Popular</div>
-                <div class="service-icon">✨</div>
-                <h3>Custom Design</h3>
-                <p>Bring your unique vision to life with our bespoke design service tailored just for you.</p>
-                <ul>
-                    <li>Personal Consultation</li>
-                    <li>Unique Patterns</li>
-                    <li>Premium Fabrics</li>
-                </ul>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">👗</div>
-                <h3>Traditional Wear</h3>
-                <p>Celebrate your heritage with authentic traditional clothing crafted with cultural precision.</p>
-                <ul>
-                    <li>Cultural Attire</li>
-                    <li>Festival Wear</li>
-                    <li>Ceremonial Outfits</li>
-                </ul>
+            <div class="services-grid">
+                <article class="service-card">
+                    <div class="service-number">01</div>
+                    <h3>Formal Wear</h3>
+                    <p>Impeccably tailored suits, blazers, and formal attire crafted for your most important moments.</p>
+                    <ul>
+                        <li>Business Suits</li>
+                        <li>Wedding Attire</li>
+                        <li>Tuxedos &amp; Dinner Jackets</li>
+                    </ul>
+                    <a href="#booking" class="service-link">Book a Fitting →</a>
+                </article>
+                <article class="service-card featured">
+                    <div class="service-badge">Most Popular</div>
+                    <div class="service-number">02</div>
+                    <h3>Custom Design</h3>
+                    <p>Your imagination, our expertise. Bespoke pieces built entirely around you — fabric, cut, and finish.</p>
+                    <ul>
+                        <li>Personal Consultation</li>
+                        <li>Signature Patterns</li>
+                        <li>Premium Fabric Selection</li>
+                    </ul>
+                    <a href="#booking" class="service-link">Book a Fitting →</a>
+                </article>
+                <article class="service-card">
+                    <div class="service-number">03</div>
+                    <h3>Traditional Wear</h3>
+                    <p>Celebrate your heritage with authentic traditional clothing crafted with cultural precision and pride.</p>
+                    <ul>
+                        <li>Aso-Oke &amp; Ankara Styles</li>
+                        <li>Festival &amp; Ceremony Wear</li>
+                        <li>Royal &amp; Bridal Collections</li>
+                    </ul>
+                    <a href="#booking" class="service-link">Book a Fitting →</a>
+                </article>
             </div>
         </div>
     </section>
 
     <!-- Gallery Section -->
     <section id="gallery" class="gallery">
-        <div class="section-header">
-            <h2>Our Masterpieces</h2>
-            <p>A glimpse into our craftsmanship</p>
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Our Masterpieces</p>
+                <h2 class="section-title">The Collection</h2>
+                <p class="section-sub">A glimpse into the craftsmanship behind every Lizzyco garment.</p>
+            </div>
         </div>
         <div class="gallery-grid">
-            <div class="gallery-item" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="gallery-item gi-tall">
+                <img src="/placeholder.svg?height=600&width=400" alt="Classic Suits — Lizzyco Fashion">
                 <div class="gallery-overlay">
                     <h4>Classic Suits</h4>
                     <p>Timeless elegance</p>
                 </div>
             </div>
-            <div class="gallery-item" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <div class="gallery-item gi-wide">
+                <img src="/placeholder.svg?height=380&width=600" alt="Wedding Collection — Lizzyco Fashion">
                 <div class="gallery-overlay">
                     <h4>Wedding Collection</h4>
-                    <p>Your special day</p>
+                    <p>Your most special day</p>
                 </div>
             </div>
-            <div class="gallery-item" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+            <div class="gallery-item">
+                <img src="/placeholder.svg?height=380&width=400" alt="Casual Wear — Lizzyco Fashion">
                 <div class="gallery-overlay">
                     <h4>Casual Wear</h4>
                     <p>Comfort meets style</p>
                 </div>
             </div>
-            <div class="gallery-item" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+            <div class="gallery-item">
+                <img src="/placeholder.svg?height=380&width=400" alt="Traditional Attire — Lizzyco Fashion">
                 <div class="gallery-overlay">
                     <h4>Traditional Attire</h4>
                     <p>Cultural heritage</p>
                 </div>
             </div>
-            <div class="gallery-item" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+            <div class="gallery-item gi-wide">
+                <img src="/placeholder.svg?height=380&width=600" alt="Evening Wear — Lizzyco Fashion">
                 <div class="gallery-overlay">
                     <h4>Evening Wear</h4>
                     <p>Sophisticated charm</p>
                 </div>
             </div>
-            <div class="gallery-item" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
+            <div class="gallery-item">
+                <img src="/placeholder.svg?height=380&width=400" alt="Business Attire — Lizzyco Fashion">
                 <div class="gallery-overlay">
                     <h4>Business Attire</h4>
                     <p>Professional excellence</p>
@@ -156,128 +185,153 @@
 
     <!-- Testimonials Section -->
     <section id="testimonials" class="testimonials">
-        <div class="section-header">
-            <h2>What Our Clients Say</h2>
-            <p>Real stories from real people</p>
-        </div>
-        <div class="testimonials-grid">
-            <div class="testimonial-card">
-                <div class="stars">⭐⭐⭐⭐⭐</div>
-                <p>"Absolutely phenomenal! The attention to detail and craftsmanship is unmatched. My wedding suit was perfect."</p>
-                <div class="testimonial-author">
-                    <div class="author-avatar">JD</div>
-                    <div>
-                        <h4>James Davidson</h4>
-                        <span>CEO, Tech Innovations</span>
-                    </div>
-                </div>
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Client Stories</p>
+                <h2 class="section-title">What Our Clients Say</h2>
+                <p class="section-sub">Real words from real people who wore Lizzyco.</p>
             </div>
-            <div class="testimonial-card">
-                <div class="stars">⭐⭐⭐⭐⭐</div>
-                <p>"I've never felt more confident in my clothes. The custom fit and fabric selection process was amazing!"</p>
-                <div class="testimonial-author">
-                    <div class="author-avatar">SM</div>
-                    <div>
-                        <h4>Sarah Mitchell</h4>
-                        <span>Fashion Blogger</span>
+            <div class="testimonials-grid">
+                <article class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <p class="testimonial-text">Absolutely phenomenal. The attention to detail and craftsmanship is unmatched. My wedding suit was everything I envisioned and more.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JD</div>
+                        <div class="author-info">
+                            <h4>James Davidson</h4>
+                            <span>CEO, Tech Innovations</span>
+                            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        </div>
                     </div>
-                </div>
-            </div>
-            <div class="testimonial-card">
-                <div class="stars">⭐⭐⭐⭐⭐</div>
-                <p>"They brought my traditional wear vision to life perfectly. The quality exceeded all my expectations."</p>
-                <div class="testimonial-author">
-                    <div class="author-avatar">RK</div>
-                    <div>
-                        <h4>Raj Kumar</h4>
-                        <span>Business Owner</span>
+                </article>
+                <article class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <p class="testimonial-text">I have never felt more confident in my clothes. The custom fit and fabric selection process was a true luxury experience.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SM</div>
+                        <div class="author-info">
+                            <h4>Sarah Mitchell</h4>
+                            <span>Fashion Blogger</span>
+                            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        </div>
                     </div>
-                </div>
+                </article>
+                <article class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <p class="testimonial-text">They brought my traditional Ankara vision to life perfectly. The quality exceeded every expectation. I will be back for more!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RK</div>
+                        <div class="author-info">
+                            <h4>Raj Kumar</h4>
+                            <span>Business Owner</span>
+                            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        </div>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
 
     <!-- Booking Section -->
     <section id="booking" class="booking">
-        <div class="booking-container">
-            <div class="booking-info">
-                <h2>Ready to Create Your Perfect Outfit?</h2>
-                <p>Book your appointment today and experience the difference of truly personalized tailoring.</p>
-                <div class="process-steps">
-                    <div class="process-step">
-                        <div class="step-number">1</div>
-                        <h4>Choose Your Style</h4>
-                        <p>Select from our collection or bring your own design</p>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-number">2</div>
-                        <h4>Select Premium Fabric</h4>
-                        <p>Choose from our curated fabric selection</p>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-number">3</div>
-                        <h4>Perfect Measurements</h4>
-                        <p>We ensure a flawless fit every time</p>
+        <div class="container">
+            <div class="booking-inner">
+                <div class="booking-info">
+                    <p class="section-label light">Get Started</p>
+                    <h2>Ready to Create Your Perfect Outfit?</h2>
+                    <p class="booking-sub">Book your appointment today and experience the Lizzyco difference — personalised, intentional, and unforgettable.</p>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">01</div>
+                            <div>
+                                <h4>Choose Your Style</h4>
+                                <p>Select from our collection or bring your own design</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">02</div>
+                            <div>
+                                <h4>Select Premium Fabric</h4>
+                                <p>Choose from our curated fabric selection</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">03</div>
+                            <div>
+                                <h4>Perfect Measurements</h4>
+                                <p>We ensure a flawless fit every time</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="booking-form-container">
-                <button class="cta-button" onclick="openBookingModal()">
-                    <span>Book Your Appointment</span>
-                    <span class="arrow">→</span>
-                </button>
+                <div class="booking-cta-wrap">
+                    <button class="cta-button" onclick="openBookingModal()">
+                        <span>Book Your Appointment</span>
+                        <span class="arrow-icon">→</span>
+                    </button>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3>✂️ Elite Tailor</h3>
-                <p>Crafting excellence since 2010</p>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <h3 class="footer-logo">Lizzyco</h3>
+                <p>Crafting excellence since 2010.<br>Fashion rooted in culture.</p>
             </div>
-            <div class="footer-section">
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#booking">Book Now</a>
+            </div>
+            <div class="footer-contact">
                 <h4>Contact</h4>
-                <p>📧 info@elitetailor.com</p>
-                <p>📱 +1 (555) 123-4567</p>
-                <p>📍 123 Fashion Street, Style City</p>
+                <p>info@lizzyco.fashion</p>
+                <p>+1 (555) 123-4567</p>
+                <p>123 Couture Lane, Style City</p>
             </div>
-            <div class="footer-section">
-                <h4>Hours</h4>
-                <p>Mon - Fri: 9AM - 7PM</p>
-                <p>Saturday: 10AM - 6PM</p>
+            <div class="footer-hours">
+                <h4>Studio Hours</h4>
+                <p>Mon – Fri: 9AM – 7PM</p>
+                <p>Saturday: 10AM – 6PM</p>
                 <p>Sunday: Closed</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Elite Tailor Studio. All rights reserved.</p>
+            <p>&copy; 2026 Lizzyco Fashion. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Booking Modal (Hidden by default) -->
-    <div id="bookingModal" class="modal">
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-content">
-            <span class="close-modal" onclick="closeBookingModal()">&times;</span>
-            <h2>Book Your Appointment</h2>
-            
+            <button class="close-modal" onclick="closeBookingModal()" aria-label="Close modal">&times;</button>
+            <h2 id="modalTitle">Book Your Appointment</h2>
+            <div class="modal-progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
             <div class="modal-step active" id="step1">
-                <h3>Step 1: Choose Your Style</h3>
+                <h3>Step 1 — Choose Your Style</h3>
                 <div class="modal-styles">
-                    <div class="modal-style-card" onclick="selectModalStyle('Classic Suit')">
-                        <img src="https://via.placeholder.com/150x200/667eea/ffffff?text=Classic+Suit" alt="Classic Suit">
+                    <div class="modal-style-card" onclick="selectModalStyle('Classic Suit')" tabindex="0" role="button">
+                        <img src="/placeholder.svg?height=200&width=150" alt="Classic Suit">
                         <h4>Classic Suit</h4>
                     </div>
-                    <div class="modal-style-card" onclick="selectModalStyle('Traditional Wear')">
-                        <img src="https://via.placeholder.com/150x200/e94b3c/ffffff?text=Traditional" alt="Traditional">
+                    <div class="modal-style-card" onclick="selectModalStyle('Traditional Wear')" tabindex="0" role="button">
+                        <img src="/placeholder.svg?height=200&width=150" alt="Traditional Wear">
                         <h4>Traditional Wear</h4>
                     </div>
-                    <div class="modal-style-card" onclick="selectModalStyle('Casual Shirt')">
-                        <img src="https://via.placeholder.com/150x200/00b894/ffffff?text=Casual" alt="Casual">
+                    <div class="modal-style-card" onclick="selectModalStyle('Casual Shirt')" tabindex="0" role="button">
+                        <img src="/placeholder.svg?height=200&width=150" alt="Casual Shirt">
                         <h4>Casual Shirt</h4>
                     </div>
-                    <div class="modal-style-card" onclick="selectModalStyle('Wedding Attire')">
-                        <img src="https://via.placeholder.com/150x200/6c5ce7/ffffff?text=Wedding" alt="Wedding">
+                    <div class="modal-style-card" onclick="selectModalStyle('Wedding Attire')" tabindex="0" role="button">
+                        <img src="/placeholder.svg?height=200&width=150" alt="Wedding Attire">
                         <h4>Wedding Attire</h4>
                     </div>
                 </div>
@@ -285,38 +339,38 @@
             </div>
 
             <div class="modal-step" id="step2">
-                <h3>Step 2: Select Fabric</h3>
+                <h3>Step 2 — Select Your Fabric</h3>
                 <div class="modal-fabrics">
                     <label class="modal-fabric-card">
                         <input type="radio" name="modalFabric" value="Cotton" onchange="selectModalFabric(this.value)">
-                        <div>
+                        <div class="fabric-inner">
                             <h4>Cotton</h4>
-                            <p>Breathable & comfortable</p>
-                            <span class="price">$25/meter</span>
+                            <p>Breathable &amp; comfortable</p>
+                            <span class="price">$25/m</span>
                         </div>
                     </label>
                     <label class="modal-fabric-card">
                         <input type="radio" name="modalFabric" value="Silk" onchange="selectModalFabric(this.value)">
-                        <div>
+                        <div class="fabric-inner">
                             <h4>Silk</h4>
-                            <p>Luxurious & elegant</p>
-                            <span class="price">$60/meter</span>
+                            <p>Luxurious &amp; elegant</p>
+                            <span class="price">$60/m</span>
                         </div>
                     </label>
                     <label class="modal-fabric-card">
                         <input type="radio" name="modalFabric" value="Wool" onchange="selectModalFabric(this.value)">
-                        <div>
+                        <div class="fabric-inner">
                             <h4>Wool</h4>
-                            <p>Warm & durable</p>
-                            <span class="price">$45/meter</span>
+                            <p>Warm &amp; durable</p>
+                            <span class="price">$45/m</span>
                         </div>
                     </label>
                     <label class="modal-fabric-card">
                         <input type="radio" name="modalFabric" value="Linen" onchange="selectModalFabric(this.value)">
-                        <div>
+                        <div class="fabric-inner">
                             <h4>Linen</h4>
-                            <p>Light & crisp</p>
-                            <span class="price">$35/meter</span>
+                            <p>Light &amp; crisp</p>
+                            <span class="price">$35/m</span>
                         </div>
                     </label>
                 </div>
@@ -324,17 +378,17 @@
             </div>
 
             <div class="modal-step" id="step3">
-                <h3>Step 3: Your Details</h3>
-                <form id="modalBookingForm">
-                    <input type="text" placeholder="Full Name" required>
-                    <input type="email" placeholder="Email Address" required>
-                    <input type="tel" placeholder="Phone Number" required>
+                <h3>Step 3 — Your Details</h3>
+                <form id="modalBookingForm" novalidate>
+                    <input type="text" placeholder="Full Name" required autocomplete="name">
+                    <input type="email" placeholder="Email Address" required autocomplete="email">
+                    <input type="tel" placeholder="Phone Number" required autocomplete="tel">
                     <div class="form-row-modal">
                         <input type="date" required>
                         <input type="time" required>
                     </div>
-                    <textarea placeholder="Any special requests?" rows="3"></textarea>
-                    <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                    <textarea placeholder="Special requests or notes..." rows="3"></textarea>
+                    <button type="submit" class="btn btn-primary full-width">Confirm Booking</button>
                 </form>
             </div>
         </div>
